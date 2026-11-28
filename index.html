@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nel Agência — Livros, E-books, Aulas & Dicas Online</title>
+  <style>
+    :root {
+      --bg: #06110f;
+      --bg-elevated: #0b1c19;
+      --surface: #0f2420;
+      --surface-2: #15322c;
+      --surface-hover: #1a3d36;
+      --text: #f3f9f7;
+      --muted: #9ab5ae;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(16, 185, 129, 0.35);
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --radius: 16px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 45% at 85% -5%, rgba(16, 185, 129, 0.18), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 10% 15%, rgba(245, 158, 11, 0.07), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 72px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(6, 17, 15, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #05120e;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-color: rgba(110, 231, 183, 0.35);
+      color: #04130e;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #15cf92, var(--primary-dark));
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #d97706);
+      border-color: rgba(252, 211, 77, 0.35);
+      color: #170f02;
+      font-weight: 700;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    /* Hero */
+    .hero {
+      margin: 22px 0;
+      padding: 28px 22px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(11, 28, 25, 0.95));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 4vw, 2.35rem);
+      line-height: 1.18;
+      margin-bottom: 10px;
+      max-width: 24ch;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      background: linear-gradient(180deg, var(--surface), var(--bg-elevated));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* Section Headers & Filters */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #04130e;
+      border-color: var(--primary);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .search-input:focus,
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    /* Catalog Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--surface), var(--bg-elevated));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cat-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: #fcd34d;
+    }
+
+    .format-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      margin-top: 24px;
+      background: linear-gradient(180deg, var(--surface), var(--bg-elevated));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel.open {
+      display: block;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .list-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pay-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+
+    .pay-box strong {
+      color: #6ee7b7;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: var(--primary);
+      color: #04130e;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      margin-top: 44px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand" onclick="closeAllPanels()">
+        <div class="brand-badge">NA</div>
+        <div>
+          <div class="brand-title">Nel Agência</div>
+          <div class="brand-sub">Livros • E-books • Aulas • Dicas Online</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button class="btn btn-sm" onclick="togglePanel('accessPanel')">Meus Acessos</button>
+        <button class="btn btn-sm" onclick="togglePanel('feedbackPanel')">Dicas & Feedback</button>
+        <button class="btn btn-sm btn-accent" onclick="togglePanel('cartPanel')">
+          Carrinho (<span id="cartCount">0</span>)
+        </button>
+        <button class="btn btn-sm btn-primary" onclick="openAdmin()">Painel Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">Moçambique • M-Pesa (84/85) & e-Mola (86/87)</div>
+      <h1>Aprenda com Livros, E-books, Aulas e Dicas Práticas da Nel Agência</h1>
+      <p>
+        Conteúdos digitais directos e aplicáveis ao dia a dia: livros, e-books, aulas estruturadas e dicas rápidas.
+        Compre via M-Pesa ou e-Mola e finalize o pedido no WhatsApp com confirmação rápida.
+      </p>
+      <div class="hero-cta">
+        <a href="#catalogo" class="btn btn-primary">Ver Catálogo</a>
+        <button class="btn" onclick="togglePanel('feedbackPanel')">Pedir Aula ou Dica</button>
+        <button class="btn" onclick="shareStore()">Partilhar Nel Agência</button>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Conteúdos Ativos</div>
+        <div class="stat-val" id="statProducts">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Receita Registada</div>
+        <div class="stat-val" id="statRevenue">0 MT</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Apoios / Dicas Pagas</div>
+        <div class="stat-val" id="statTips">0 MT</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pedidos Concluídos</div>
+        <div class="stat-val" id="statOrders">0</div>
+      </div>
+    </section>
+
+    <!-- Painel Carrinho & Checkout -->
+    <section id="cartPanel" class="panel">
+      <div class="panel-head">
+        <h3>Seu Carrinho — Nel Agência</h3>
+        <button class="btn btn-sm" onclick="closeAllPanels()">Fechar</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="pay-box" id="paymentInstructions"></div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="buyerName">Seu Nome</label>
+          <input id="buyerName" type="text" placeholder="Ex: Armindo Nhantumbo" />
+        </div>
+        <div class="field">
+          <label for="buyerPhone">Seu Número (M-Pesa / e-Mola / WhatsApp)</label>
+          <input id="buyerPhone" type="tel" placeholder="Ex: 84 123 4567" />
+        </div>
+        <div class="field">
+          <label for="paymentMethod">Método de Pagamento</label>
+          <select id="paymentMethod" onchange="renderPaymentBox()">
+            <option value="M-Pesa">M-Pesa (84 / 85)</option>
+            <option value="e-Mola">e-Mola (86 / 87)</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary" onclick="checkoutWhatsApp()">Finalizar Pedido no WhatsApp</button>
+        <button class="btn btn-danger btn-sm" onclick="clearCart()">Limpar Carrinho</button>
+      </div>
+    </section>
+
+    <!-- Painel Meus Acessos -->
+    <section id="accessPanel" class="panel">
+      <div class="panel-head">
+        <h3>Meus Acessos & Amostras / Dicas</h3>
+        <button class="btn btn-sm" onclick="closeAllPanels()">Fechar</button>
+      </div>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;">
+        Consulte abaixo as pré-visualizações e conteúdos liberados neste dispositivo.
+      </p>
+      <div id="unlockedList"></div>
+    </section>
+
+    <!-- Painel Feedback & Pedidos de Dicas/Aulas -->
+    <section id="feedbackPanel" class="panel">
+      <div class="panel-head">
+        <h3>Feedback, Sugestões & Apoio com Dica</h3>
+        <button class="btn btn-sm" onclick="closeAllPanels()">Fechar</button>
+      </div>
+      <form onsubmit="submitFeedback(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fbName">Seu Nome</label>
+            <input id="fbName" type="text" required placeholder="Ex: Carla Macuácua" />
+          </div>
+          <div class="field">
+            <label for="fbType">Tipo de Mensagem</label>
+            <select id="fbType">
+              <option value="Sugestão de Aula ou Livro">Sugestão de Aula ou Livro</option>
+              <option value="Pedido de Dica Online">Pedido de Dica Online</option>
+              <option value="Feedback / Elogio">Feedback / Elogio</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fbTipAmount">Valor de Apoio Opcional (MT)</label>
+            <input id="fbTipAmount" type="number" min="0" step="10" value="0" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="fbMessage">Escreva a sua mensagem, dúvida ou tema desejado</label>
+          <textarea id="fbMessage" required placeholder="Ex: Gostava de uma aula prática sobre vendas no WhatsApp e organização financeira..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar para a Nel Agência (WhatsApp + Registo)</button>
+      </form>
+      <div style="margin-top: 18px;" id="feedbackList"></div>
+    </section>
+
+    <!-- Painel Admin -->
+    <section id="adminPanel" class="panel">
+      <div class="panel-head">
+        <h3>Painel Admin — Nel Agência</h3>
+        <button class="btn btn-sm" onclick="logoutAdmin()">Sair do Admin</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="cfgWhatsapp">WhatsApp da Agência (com código 258)</label>
+          <input id="cfgWhatsapp" type="text" placeholder="258840000000" />
+        </div>
+        <div class="field">
+          <label for="cfgMpesa">Número / Código M-Pesa</label>
+          <input id="cfgMpesa" type="text" placeholder="84 000 0000 - Nome Titular" />
+        </div>
+        <div class="field">
+          <label for="cfgEmola">Número / Código e-Mola</label>
+          <input id="cfgEmola" type="text" placeholder="86 000 0000 - Nome Titular" />
+        </div>
+        <div class="field">
+          <label for="cfgPin">PIN do Admin</label>
+          <input id="cfgPin" type="text" placeholder="2026" />
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="saveSettings()">Guardar Configurações</button>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 20px 0;" />
+
+      <h4 style="margin-bottom: 12px;">Adicionar Novo Livro, E-book, Aula ou Dica</h4>
+      <form onsubmit="addProduct(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label for="prodTitle">Título</label>
+            <input id="prodTitle" type="text" required placeholder="Ex: Aula Prática: Criação de Conteúdo" />
+          </div>
+          <div class="field">
+            <label for="prodCat">Categoria</label>
+            <select id="prodCat">
+              <option value="Livros">Livros</option>
+              <option value="E-books">E-books</option>
+              <option value="Aulas">Aulas</option>
+              <option value="Dicas Online">Dicas Online</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prodPrice">Preço (MT)</label>
+            <input id="prodPrice" type="number" min="1" required placeholder="250" />
+          </div>
+          <div class="field">
+            <label for="prodFormat">Formato</label>
+            <input id="prodFormat" type="text" required placeholder="Ex: PDF + Vídeo / Guia Digital" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="prodDesc">Descrição Curta</label>
+          <input id="prodDesc" type="text" required placeholder="O que o cliente aprende ou recebe ao adquirir" />
+        </div>
+        <div class="field">
+          <label for="prodSample">Prévia / Resumo ou Link de Entrega</label>
+          <textarea id="prodSample" required placeholder="Resumo inicial ou instruções de acesso após pagamento..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-accent btn-sm">Publicar no Catálogo</button>
+      </form>
+
+      <h4 style="margin: 20px 0 10px;">Gerir Conteúdos Existentes</h4>
+      <div id="adminProductList"></div>
+
+      <h4 style="margin: 20px 0 10px;">Pedidos & Mensagens Recebidas</h4>
+      <div id="adminOrdersList"></div>
+    </section>
+
+    <!-- Catálogo Principal -->
+    <section id="catalogo">
+      <div class="section-head">
+      
